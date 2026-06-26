@@ -1,8 +1,28 @@
 # AutoCAD AutoLISP Loading Guide
 
-This repository explains the safest way to run a custom AutoLISP command in AutoCAD without pasting a full multi-line `defun` into the normal command box.
+This repository shows a small but practical AutoLISP cleanup command and the safest way to load it in AutoCAD.
 
-Not the whole AutoLISP code directly into the normal command box — AutoCAD's command line usually won't handle a multi-line `defun` paste nicely.
+The technical problem is simple:
+
+- small unwanted line fragments can clutter a drawing
+- users often know a LISP command could help
+- but the command-line paste workflow is awkward and error-prone for multi-line functions
+
+This repo solves both parts by including a ready-to-load `.lsp` file and a minimal usage guide.
+
+## What the command does
+
+`DEL2IN` scans `LINE` objects in the drawing and deletes any line segment that is `2.0` drawing units or shorter.
+
+This is a deliberately narrow CAD automation example, not a full drafting toolkit.
+
+## Why this matters
+
+Even a tiny script can be useful if it removes repetitive cleanup work. This repo is meant to demonstrate lightweight AutoLISP problem-solving tied to actual drawing friction instead of abstract coding exercises.
+
+## Best practice
+
+Do not paste the whole multi-line `defun` directly into the normal command box. AutoCAD's command line usually will not handle that workflow cleanly.
 
 Use one of these instead:
 
@@ -52,7 +72,16 @@ But honestly, the `.lsp` file method is way cleaner.
 This repository also includes a ready-to-load example file:
 
 - [`DEL2IN.lsp`](./DEL2IN.lsp)
+- [`docs/project-summary.md`](./docs/project-summary.md)
 
 ## Important warning
 
 Test it on a copy first, because it will delete **all LINE objects** in the drawing that are `2` drawing units or shorter.
+
+## Hiring relevance
+
+This project works best as supporting proof for:
+
+- AutoCAD drafting support roles
+- CAD production roles
+- junior technical automation examples
